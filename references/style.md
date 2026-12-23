@@ -39,7 +39,7 @@ function status(int $score): string {
 
 Finite dispatch uses `match`; complex decisions become named predicates or a
 dedicated collaborator. Never swap `else` for nested ternaries or `if`
-pyramids — at most 3 meaningful levels, target 1.
+pyramids. Apply the control-flow nesting ceiling in `quality-gates.md`.
 
 Never nest calls inside conditions: assign to a named variable first, then branch.
 

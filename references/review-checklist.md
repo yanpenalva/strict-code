@@ -83,7 +83,9 @@ $query
 - [ ] Dependency injection — no `new` in services?
 - [ ] Abstraction level — controller orchestrates, service rules, repository
   queries; every concrete PHP class `final` (`abstract` only with documented reason)?
-- [ ] No method above its ceiling without same-task decomposition?
+- [ ] Structural ceilings, including control-flow nesting, pass for changed
+  production code (`quality-gates.md`)?
+- [ ] No new dependency cycle between production modules (`quality-gates.md`)?
 
 ## 8. Static analysis `[BLOCKING]`
 
@@ -113,11 +115,17 @@ $query
 
 ## 12. Compatibility `[BLOCKING]`
 
-- [ ] Contract changes break no existing implementation?
+- [ ] Changed public contracts have compatibility evidence or an approved
+  exception with a migration plan (`api-contracts.md`)?
 - [ ] New parameters have defaults; migrations backward compatible
   (nullable/default)?
 - [ ] New/altered columns carry `comment` (purpose + domain + rule)?
 - [ ] New routes conflict with none existing?
+
+### Configured experience budgets `[BLOCKING]`
+
+- [ ] Measurements for affected surfaces show no new or worsened overage against
+  a configured budget (`quality-gates.md`)?
 
 ## 13. Documentation `[TARGET]`
 

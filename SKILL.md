@@ -48,8 +48,11 @@ and engineering review cannot approve product scope, release, or production.
   commit descriptions follow the conversation, type/scope always en-US
   (`style.md`, `conventions.md`).
 - Blocking ceilings: 500 lines/file, 15 declared methods/functions, 150
-  lines/method, 3 returns, 7 params, cyclomatic ≤10 / cognitive ≤15
-  (`quality-gates.md`). Target: <30 lines; extraction candidate >50.
+  lines/method, 3 returns, 7 params, cyclomatic ≤10, cognitive ≤15, and
+  control-flow nesting ≤3 (`quality-gates.md`). Targets: <30 lines per method
+  and nesting ≤1; extraction candidate >50 lines.
+- Block new dependency cycles between production modules and regressions
+  against configured experience budgets (`quality-gates.md`).
 - Layers: thin controller, rules in service, queries in repository, validation
   in FormRequest, shape in Resource (`patterns.md`, `laravel.md`).
 - Core rules bind regardless of stack and are not restated per guide;
@@ -60,8 +63,8 @@ and engineering review cannot approve product scope, release, or production.
 - Sanitized logs; authorization follows the route's explicit contract (`security.md`).
 - Every behavior change gets a focused test; 80% target on new code
   (`testing.md`, `workflow.md`).
-- API responses follow the standard envelope with semantic status codes
-  (`api-contracts.md`).
+- API responses follow the standard envelope with semantic status codes;
+  changed public interfaces require compatibility evidence (`api-contracts.md`).
 - Conventional Commits always (required `commit-msg`); merge/PR only with
   explicit approval (`conventions.md`, `orchestration.md`).
 - Standalone only (no external workflow owner): work enters through

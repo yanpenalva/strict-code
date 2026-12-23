@@ -54,11 +54,19 @@ windows — never documents, emails, addresses, phones). Allowlist mappers per
 profile; snapshots/audit payloads immutable once created and served only via
 an authenticated, authorized endpoint — never in lists.
 
-## Evolution
+## Public contract compatibility `[BLOCKING]`
 
-- Version public contracts; deprecate with windows + migration guides.
-- Consumer-contract tests and schema compatibility checks run on every
-  breaking-shaped change; removal only after the window closes.
+- Compare the reviewed interface with the supported base contract for any
+  change visible to consumers, including request requirements, response fields,
+  error codes, and event payloads. Version public contracts, document deprecation
+  windows and migration guides, and remove old versions only after the window.
+- Show that affected consumers retain their contract using a schema compatibility
+  check or focused consumer-contract tests that cover the changed surface. For
+  potentially breaking changes, run both where a machine-readable schema exists.
+  Cite the base, reviewed revision, affected consumers or contracts, and results.
+- Missing evidence or a break for a supported consumer blocks approval. A
+  breaking change requires an approved, scoped, expiring exception and a
+  documented migration plan; engineering review does not grant that approval.
 
 ## Uploads and transport
 

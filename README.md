@@ -153,11 +153,16 @@ if ($model->isActive()) { ... }
 | Returns per method | 3 | — |
 | Parameters per method | 7 (then DTO) | — |
 | Cyclomatic / cognitive complexity | 10 / 15 | — |
+| Control-flow nesting per callable | 3 | 1 |
 | New-code coverage | — | ≥80% |
 | Duplicated lines | — | <3% |
 
-Counting rules, enforcement procedure, and the duplicated-literal formula live
-in `references/quality-gates.md`. Reviews close with severity
+Review also blocks new module dependency cycles, missing compatibility evidence
+for changed public contracts, and new or worsened overages against configured
+experience budgets. See [quality gates](references/quality-gates.md) and
+[API contracts](references/api-contracts.md) for scope and evidence. These are
+rules for engineering review; `strict-code check` validates the skill itself.
+Reviews close with severity
 (`[BLOCKING]`/`[TARGET]`) plus a counted verdict.
 
 ---

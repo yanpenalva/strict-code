@@ -9,13 +9,18 @@ absent; no work item is created by onboarding.
 
 - Stack: languages + versions, frameworks, package managers.
 - Layout: repo shape, backend/frontend boundaries, owner paths.
+- Module dependencies: production module boundaries and the check used to
+  recover inter-module edges for both the base and the reviewed revision.
 - Quality: format/lint/analysis/test commands per area + thresholds owned here
-  (coverage target, complexity caps) or `NOT FOUND`.
+  (coverage target, complexity caps), public contract baselines and applicable
+  compatibility checks, or `NOT FOUND`.
 - Conventions: naming deltas, the decided client-visible locale + covered
   surfaces (per `style.md`; ask when a surface has none), commit hooks,
   migration rules, HTTP envelope.
 - Security: auth model, permission contract, secrets store, data classification.
-- Experience budgets: accessibility baseline + latency/bundle/memory/query caps (or NOT FOUND).
+- Experience budgets: accessibility baseline and any latency/bundle/memory/query
+  caps; record the surface, limit, workload, conditions, and measurement command
+  for each configured budget, or `NOT FOUND`.
 - Operations: environments, deploy path, smoke check, observation signals,
   rollback trigger, human approvers.
 - Stack guides: which `references/*` apply verbatim, which need a per-project

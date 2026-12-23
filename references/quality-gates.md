@@ -1,7 +1,8 @@
 # Quality gates
 
 How an AI reader must use this document: ceilings BLOCK, targets GUIDE.
-Every finding cites metric + measured value + `file:line`.
+Every finding cites the rule, evidence, and `file:line`; for metrics, include
+the measured value and limit.
 Example: `[BLOCKING] method 172 lines (ceiling 150) — auth/LoginService.php:40`.
 
 ## Structural ceilings (production code)
@@ -13,9 +14,9 @@ Example: `[BLOCKING] method 172 lines (ceiling 150) — auth/LoginService.php:40
 | Lines per method/function | 150 | <30; extraction candidate >50 |
 | `return` statements per method | 3 | — |
 | Parameters per method | 7 (above: cohesive immutable DTO/param object) | — |
-| Cyclomatic complexity | 10 | — |
-| Cognitive complexity | 15 | — |
-| Meaningful nesting levels | 3 | 1 |
+| Cyclomatic complexity per callable | 10 | — |
+| Cognitive complexity per callable | 15 | — |
+| Control-flow nesting levels per callable | 3 | 1 |
 
 ## Counting rules (apply identically every time)
 
@@ -23,8 +24,8 @@ Example: `[BLOCKING] method 172 lines (ceiling 150) — auth/LoginService.php:40
    (`wc -l`). Only a value above 500 fails; at 500, split by responsibility
    before adding anything.
 2. Declared methods: every named declaration including private methods and the
-   constructor. Anonymous callbacks/closures do NOT count here — they count
-   toward the enclosing function's size and complexity instead.
+   constructor. Anonymous callbacks and closures do NOT count here. Their
+   lines still count toward the enclosing function's size.
 3. Method lines: lines of the declaration body, excluding blank lines. Helpers
    are not exemptions: each new file obeys the same ceilings and exposes one
    focused, tested public seam.
@@ -37,12 +38,20 @@ Example: `[BLOCKING] method 172 lines (ceiling 150) — auth/LoginService.php:40
    constructor properties and variadic parameters. Boolean flags that switch the
    whole behavior are forbidden regardless of count — split the operation or use
    a closed typed variant.
-6. Complexity: from the configured analyzer when available; otherwise reviewer
-   judgment, recorded as `NOT MEASURED`. A blocking metric that cannot be
-   measured blocks approval unless an approved exception covers it —
-   `NOT MEASURED` is never a passing value.
-7. Nesting: control-flow levels only; more than one level of indentation must
-   justify itself, more than three is a failure.
+6. Complexity: measure each callable independently against both ceilings,
+   including anonymous callbacks and closures. Decisions in a nested callable
+   belong only to that callable; decisions in the enclosing callable are still
+   measured there. A `do…while` loop contributes one cyclomatic decision: a
+   function with only that loop and a simple condition has complexity 2
+   (base 1 plus the loop). Use the configured analyzer when it measures the
+   callable according to these rules. An unmeasured result is `NOT MEASURED`;
+   reviewer judgment can explain the risk but cannot clear the gate without an
+   approved exception.
+7. Nesting: start at depth 0 in each callable. Each enclosing control-flow
+   body adds one level, including conditionals, loops, `switch`/`match`, and
+   `try`/`catch`/`finally`, even without braces. Peer arms are siblings, not
+   extra levels. Plain blocks, indentation, and formatting do not add levels.
+   A nested callable is measured separately. Depth 3 passes; depth 4 fails.
 
 ## Enforcement procedure
 
@@ -67,6 +76,30 @@ one production file (Vue counts `<script>` content). Short API keywords
 (`string`, `nullable`, `integer`, `array`, `required`) are ignored; rule params
 (`max:255`), field paths (`items.*.type`), and long messages are covered.
 Fix: named typed constant, enum, or value object — one owner per value.
+
+## Module dependency cycles `[BLOCKING]`
+
+- When a change can alter production dependencies or module boundaries, compare
+  the base and reviewed revision using the module boundaries and dependency
+  check from the project profile. Include unchanged modules on dependency paths.
+- A new inter-module dependency edge fails if the reviewed graph has a path
+  from its destination back to its source. For example, with `B → C → A` already
+  present, adding `A → B` fails; an unchanged legacy cycle is outside this gate.
+- Report the full cycle and cite the source of the new edge. `N/A` requires
+  evidence that no inter-module dependencies can be affected, or that the project
+  has only one module. A missing graph or unresolved boundaries cannot prove a
+  pass; establish the evidence or obtain an approved exception.
+
+## Configured experience budgets `[BLOCKING]`
+
+- For an affected surface with a configured numeric budget, measure the reviewed
+  revision under the workload and conditions in the project profile. A value
+  within budget passes. If it exceeds the budget, compare against the base under
+  the same conditions: a new overage or a worsened existing overage blocks.
+- Record the budget, command, conditions, measured values, and affected surface.
+  Missing required measurements block approval. With no configured budget for an
+  affected surface, record `N/A` and the reason. The advisory new-code targets
+  below do not become budgets by default.
 
 ## New-code targets (Sonar)
 

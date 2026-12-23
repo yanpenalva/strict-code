@@ -3,6 +3,16 @@
 All notable changes to the `strict-code` skill. Versions below 1.0.0 are
 development iterations; 1.0.0 is the first stable release.
 
+## Unreleased
+
+- Surface the existing control-flow nesting ceiling and define how to count it.
+- Count `do…while` as one cyclomatic decision and measure each callback and
+  closure against both complexity ceilings independently.
+- Block new production module dependency cycles and new or worsened overages
+  against configured experience budgets.
+- Require compatibility evidence for changed public contracts and a migration
+  plan for approved breaking changes.
+
 ## 1.5.0
 
 Standardization and mechanization pass.
