@@ -1,7 +1,7 @@
 ---
 name: strict-code
 description: "Use for engineering criteria: write, review, test, plan code."
-version: 1.5.0
+version: 1.6.0
 author: Yan Penalva, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

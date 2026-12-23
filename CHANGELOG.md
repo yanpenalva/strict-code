@@ -3,7 +3,7 @@
 All notable changes to the `strict-code` skill. Versions below 1.0.0 are
 development iterations; 1.0.0 is the first stable release.
 
-## Unreleased
+## 1.6.0
 
 - Surface the existing control-flow nesting ceiling and define how to count it.
 - Count `do…while` as one cyclomatic decision and measure each callback and
